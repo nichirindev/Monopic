@@ -1,0 +1,18 @@
+#App
+
+i want to make a web app which, Imagine there are like two or more people one of those persons well click pictures on his end of the computer or side and then they will share the link to the next person and the next person can go and click the pictures on his side and those two pictures will merge together and will form a real or a collage of pictures This will be done maybe done for two or three people
+
+#features
+
+1. there should be an option to click 1 to 4 pictures on a grid which increases on a vertical scale
+2. the person 1 clicks the picture and sends the link to person 2 then the person two clicks the picture after they are done they both can download and keep vertical collage made
+3. The images should be such that it scales both on equal 
+4. The collage goes row x columns as 2x1 and increases upto 4x1 so, vertical, can be selected from a dropdown menu
+5. Keep the ui simple and clean also the buttons should be magnetic
+6. Should be single pager web app
+7. High token efficiency, just-in-time context engineering & multi-layered app memory structure
+8. I want to up this in Cloudflare pages
+
+#tech stack
+
+I am the only not the only one using this website. Local-first, no servers, minimal external dependencies, modular structure, keep code maintainable, reliable and extensible. Use rust and svelte for backend, UI/UX from "https://m-mode.cam/"

@@ -1,0 +1,37 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true })
+
+test('independent grid settings reflow into a four-slot mobile capture', async ({ page }) => {
+  await page.goto('/')
+  const people = page.getByRole('combobox', { name: 'People' })
+  const photos = page.getByRole('combobox', { name: 'Photos per person' })
+  await expect(people).toHaveValue('2')
+  await expect(photos).toHaveValue('1')
+  await expect(page.getByText('1 × 2 GRID · 2 PHOTOS', { exact: true })).toBeVisible()
+
+  await expect(photos.locator('option')).toHaveText(['1 photo', '2 photos', '3 photos', '4 photos'])
+  await photos.selectOption('4')
+  await expect(page.getByText('4 ROWS × 2 COLUMNS', { exact: true })).toBeVisible()
+  await people.selectOption('3')
+  await expect(photos).toHaveValue('4')
+  await expect(page.getByText('4 × 3 GRID · 12 PHOTOS', { exact: true })).toBeVisible()
+  await photos.selectOption('2')
+  await expect(people).toHaveValue('3')
+  await expect(page.getByText('2 × 3 GRID · 6 PHOTOS', { exact: true })).toBeVisible()
+  await people.selectOption('2')
+  await photos.selectOption('4')
+
+  const documentWidth = () => page.evaluate(() => document.documentElement.scrollWidth)
+  expect(await documentWidth()).toBe(320)
+  await page.getByRole('button', { name: 'Set up capture' }).tap()
+  await expect(page.getByRole('heading', { name: 'Capture' })).toBeFocused()
+  const viewfinder = page.getByRole('region', { name: 'Viewfinder' })
+  const slots = page.getByRole('region', { name: 'Photo slots' })
+  await expect(slots.getByRole('button', { name: /^Frame / })).toHaveCount(4)
+  await expect(page.getByText('0 / 4 FRAMES READY', { exact: true })).toBeVisible()
+  const viewfinderBottom = await viewfinder.evaluate(element => element.getBoundingClientRect().bottom)
+  const slotsTop = await slots.evaluate(element => element.getBoundingClientRect().top)
+  expect(slotsTop).toBeGreaterThanOrEqual(viewfinderBottom)
+  expect(await documentWidth()).toBe(320)
+})

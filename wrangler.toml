@@ -1,0 +1,26 @@
+name = "monopic"
+compatibility_date = "2026-02-26"
+pages_build_output_dir = "./dist"
+
+# Replace the placeholder UUIDs before cloud deployment.
+[[d1_databases]]
+binding = "DB"
+database_name = "monopic"
+database_id = "00000000-0000-4000-8000-000000000001"
+migrations_dir = "relay/migrations"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "monopic-preview"
+database_id = "00000000-0000-4000-8000-000000000002"
+migrations_dir = "relay/migrations"
+
+[env.production.vars]
+# Replace with the custom hostname protected by the managed rate limit.
+PUBLIC_HOST = "replace-me.invalid"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "monopic"
+database_id = "00000000-0000-4000-8000-000000000001"
+migrations_dir = "relay/migrations"
