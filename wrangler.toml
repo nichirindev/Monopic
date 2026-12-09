@@ -17,7 +17,7 @@ migrations_dir = "relay/migrations"
 
 [env.production.vars]
 # Replace with the custom hostname protected by the managed rate limit.
-PUBLIC_HOST = "replace-me.invalid"
+PUBLIC_HOST = "monopic.nichirin.me"
 
 [[env.production.d1_databases]]
 binding = "DB"
