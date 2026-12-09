@@ -11,7 +11,7 @@ crons = ["0 * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "monopic"
-database_id = "00000000-0000-4000-8000-000000000001"
+database_id = "2a3a17cb-cfcc-4aaa-a4d7-c8f24328f967"
 migrations_dir = "migrations"
 
 [env.preview]
@@ -24,6 +24,6 @@ crons = ["0 * * * *"]
 
 [[env.preview.d1_databases]]
 binding = "DB"
-database_name = "monopic-preview"
-database_id = "00000000-0000-4000-8000-000000000002"
+database_name = "monopic"
+database_id = "2a3a17cb-cfcc-4aaa-a4d7-c8f24328f967"
 migrations_dir = "migrations"
